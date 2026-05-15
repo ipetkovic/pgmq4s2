@@ -45,8 +45,8 @@ object Cursor {
   }
 
   private[pgmq4s2] def decode(cursor: Cursor): Either[String, (Direction, String, String, Long)] =
-    Try(new String(Base64.getUrlDecoder.decode(cursor.value), "UTF-8")).toEither
-      .left.map(e => s"Invalid cursor: ${e.getMessage}")
+    Try(new String(Base64.getUrlDecoder.decode(cursor.value), "UTF-8")).toEither.left
+      .map(e => s"Invalid cursor: ${e.getMessage}")
       .flatMap { string =>
         def tiebreaker(tb: String): Either[String, Long] =
           tb.toLongOption.toRight(s"Invalid cursor: tiebreaker is not a number: $tb")

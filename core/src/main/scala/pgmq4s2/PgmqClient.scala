@@ -182,7 +182,8 @@ object PgmqClient {
       MonadThrow[F].fromEither(
         dec
           .decode(raw.message)
-          .left.map(new PgmqDecodingError(msgId, queue, _))
+          .left
+          .map(new PgmqDecodingError(msgId, queue, _))
           .map(Message.Inbound.Plain(msgId, raw.readCt, raw.enqueuedAt, raw.lastReadAt, raw.vt, _))
       )
     }
@@ -196,9 +197,9 @@ object PgmqClient {
         (for {
           p <- decP.decode(raw.message)
           h <- raw.headers match {
-                 case Some(s) => decH.decode(s).map(Some(_))
-                 case None    => Right(None)
-               }
+            case Some(s) => decH.decode(s).map(Some(_))
+            case None    => Right(None)
+          }
         } yield h match {
           case None    => Message.Inbound.Plain(msgId, raw.readCt, raw.enqueuedAt, raw.lastReadAt, raw.vt, p)
           case Some(v) =>
