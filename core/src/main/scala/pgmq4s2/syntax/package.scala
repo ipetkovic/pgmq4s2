@@ -25,7 +25,7 @@ package pgmq4s2
 package object syntax {
 
   implicit class FOps[F[_], A](private val fa: F[A]) extends AnyVal {
-    def map[B](f: A => B)(implicit F: Functor[F]): F[B]      = F.map(fa)(f)
+    def map[B](f: A => B)(implicit F: Functor[F]): F[B] = F.map(fa)(f)
     def flatMap[B](f: A => F[B])(implicit F: Monad[F]): F[B] = F.flatMap(fa)(f)
   }
 

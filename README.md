@@ -22,19 +22,30 @@ The Slick backend provides both: `SlickPgmqClient` and `SlickPgmqAdmin`.
 
 ## Getting Started
 
-pgmq4s2 is not published to Maven Central. To use it, publish locally:
+pgmq4s2 is published to **GitHub Packages**. GitHub Packages requires authentication even for reads, so consumers need a personal access token with the `read:packages` scope.
 
-```sh
-sbt publishLocal
-```
-
-Then add to your `build.sbt`:
+Add to your `build.sbt`:
 
 ```scala
+resolvers += "GitHub Packages" at "https://maven.pkg.github.com/ipetkovic/pgmq4s2"
+
+credentials += Credentials(
+  "GitHub Package Registry",
+  "maven.pkg.github.com",
+  sys.env.getOrElse("GITHUB_ACTOR", ""),
+  sys.env.getOrElse("GITHUB_TOKEN", "")
+)
+
 libraryDependencies ++= Seq(
   "io.github.ipetkovic" %% "pgmq4s2-slick" % "0.1.0",
   "io.github.ipetkovic" %% "pgmq4s2-play-json" % "0.1.0"
 )
+```
+
+Alternatively, publish locally:
+
+```sh
+sbt publishLocal
 ```
 
 See `examples/` for working samples (`SlickPgmqClientApp`, `OrderService`).
